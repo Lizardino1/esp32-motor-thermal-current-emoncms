@@ -1,55 +1,46 @@
-# Controle PWM de Motor com Temperatura, Corrente e EmonCMS
+# ESP32 Motor PWM Controller with Thermal and Current Telemetry
 
-Controla um motor por PWM, monitora corrente e temperatura por termopar e envia dados de processo a um endpoint EmonCMS.
-
-> **Hardware alvo presumido:** ESP32. A identificação foi inferida a partir das APIs, bibliotecas e pinagem usadas no código; valide a fiação antes de energizar o circuito.
+Controls a motor driver through ESP32 PWM while monitoring motor current and thermocouple temperature. Process values are sampled locally and published to EmonCMS over HTTP for remote monitoring.
 
 ## Hardware
 
-- ESP32
-- Driver/controlador de motor
-- Sensor de corrente analógico
-- Termopar tipo K
-- Módulo MAX6675
+- ESP32 development board
+- PWM-capable motor driver
+- Analog current sensor
+- K-type thermocouple
+- MAX6675 thermocouple interface
+- 2.4 GHz Wi-Fi network
+- EmonCMS server
 
-## Dependências
+## Dependencies
 
-### Bibliotecas externas
-- `max6675.h` — Biblioteca MAX6675 compatível com `max6675.h`
+- **Platform:** Arduino core for ESP32
+- **Third-party libraries:** `MAX6675 thermocouple library`
+- **Core headers used:** `WiFi.h`, `HTTPClient.h`
 
-### Bibliotecas do core/framework
-- `WiFi.h` — fornecida pelo core/framework da placa
-- `HTTPClient.h` — fornecida pelo core/framework da placa
+## Configuration
 
-## Configuração segura
+- Set `YOUR_WIFI_SSID`, `YOUR_WIFI_PASSWORD`, `YOUR_EMONCMS_HOST`, and `YOUR_EMONCMS_API_KEY` before flashing.
 
-Antes de compilar, substitua os placeholders necessários **somente no seu ambiente local**. Não faça commit de credenciais ou identificadores reais:
+## Build and Upload
 
-- `YOUR_EMONCMS_API_KEY`
-- `YOUR_EMONCMS_HOST`
-- `YOUR_WIFI_PASSWORD`
-- `YOUR_WIFI_SSID`
+1. Install the Espressif ESP32 board package in Arduino IDE.
+2. Install the third-party libraries listed above, if any.
+3. Apply the project configuration described above.
+4. Open `EMONCMSBanga.ino` and select the correct ESP32 board and serial port.
+5. Compile and upload the firmware.
 
-## Como executar
+## Operation
 
-1. Instale o suporte de placa para **ESP32** na Arduino IDE 2.x ou ambiente compatível.
-2. Instale as bibliotecas externas listadas acima, quando houver.
-3. Preencha os placeholders de configuração com valores do seu ambiente local.
-4. Abra `EMONCMSBanga.ino` na Arduino IDE.
-5. Selecione a placa e a porta serial corretas.
-6. Compile e faça o upload do firmware.
-7. Abra o Monitor Serial em **115200 baud** para acompanhar logs e diagnóstico.
+- Motor PWM is generated on GPIO 25 at 7 kHz with 10-bit resolution.
+- The current sensor uses GPIO 32.
+- MAX6675 connections are DO GPIO 19, CS GPIO 23, and CLK GPIO 5.
+- Serial diagnostics run at 115200 baud.
 
-## Estrutura do projeto
+## Project Files
 
-- `EMONCMSBanga.ino` — firmware principal.
+- `EMONCMSBanga.ino` — main firmware sketch.
 
-## Boas práticas
+## Author
 
-- Mantenha SSIDs, senhas, tokens, chaves de API, endereços de dispositivos e endpoints privados fora do Git.
-- Revise limites elétricos, níveis lógicos, alimentação e pinagem antes de conectar sensores, motores ou módulos.
-- Para uso contínuo, considere mover configurações sensíveis para um arquivo local ignorado pelo Git ou para armazenamento seguro em runtime.
-
-## Status
-
-Código organizado para portfólio a partir de um protótipo Arduino existente. Dependências e hardware foram inferidos estaticamente; recomenda-se uma compilação e teste em bancada com o hardware real.
+Lizardino1
